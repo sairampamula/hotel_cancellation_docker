@@ -31,7 +31,25 @@ Hotel_Cancellation_Project/
 └── requirements-docker.txt       # slim runtime deps used by the Docker image
 ```
 
-## 1. Run the app with Docker (model already included)
+## 1. Get the project and train the model
+
+The trained models are not stored on GitHub (`models/` is git-ignored and tracked by DVC),
+so a fresh clone must create them first:
+
+```bash
+git clone https://github.com/sairampamula/hotel_cancellation_docker.git
+cd hotel_cancellation_docker
+
+python -m venv myenv
+myenv\Scripts\activate            # Windows PowerShell: .\myenv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+dvc repro                         # runs all 5 stages and creates models/final_model.pkl
+```
+
+## 2. Run the app with Docker
+
+Run this after `dvc repro` has created `models/final_model.pkl`:
 
 ```bash
 docker build -t hotel-cancellation .
@@ -40,7 +58,7 @@ docker run -p 8501:8501 hotel-cancellation
 
 Open http://localhost:8501
 
-## 2. Set up the project locally
+## 3. Set up the project locally
 
 ```powershell
 python -m venv myenv
@@ -51,7 +69,7 @@ git init
 dvc init
 ```
 
-## 3. Re-train with the DVC pipeline
+## 4. Re-train with the DVC pipeline
 
 ```bash
 dvc repro            # runs the 5 stages in order (skips stages whose inputs did not change)
