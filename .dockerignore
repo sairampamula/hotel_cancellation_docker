@@ -1,0 +1,29 @@
+# Keep the image small: it only needs app.py + the final model + the input schema
+.git
+.github
+.dvc
+.dvcignore
+.gitignore
+.vscode
+.idea
+__pycache__/
+*.pyc
+myenv/
+venv/
+.venv/
+.env
+data/
+mlruns/
+mlartifacts/
+mlflow.db
+reports/
+src/
+dvc.yaml
+dvc.lock
+params.yaml
+README.md
+
+# models/: send only what the app needs
+models/*
+!models/final_model.pkl
+!models/input_schema.json

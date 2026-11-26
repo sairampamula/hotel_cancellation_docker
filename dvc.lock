@@ -1,0 +1,222 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+    - path: data/raw/hotel_bookings.csv
+      hash: md5
+      md5: 5bf588c5a949443e021fb7c847d31b27
+      size: 16855599
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: f98e16e5ff5cf6cddf85f50dd91705af
+      size: 1684
+    params:
+      params.yaml:
+        data_ingestion:
+          raw_data_path: data/raw/hotel_bookings.csv
+          ingested_path: data/ingested/hotel_bookings.csv
+    outs:
+    - path: data/ingested/hotel_bookings.csv
+      hash: md5
+      md5: 20e00e5ba40f5ee6bcd9b87fbf2670f9
+      size: 17055512
+  data_preprocessing:
+    cmd: python -m src.data_preprocessing
+    deps:
+    - path: data/ingested/hotel_bookings.csv
+      hash: md5
+      md5: 20e00e5ba40f5ee6bcd9b87fbf2670f9
+      size: 17055512
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 6592283e7d49833839386c5a7600acd5
+      size: 2895
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: cb778dad89d429c6e725cde681b11694
+      size: 6122
+    params:
+      params.yaml:
+        data_preprocessing:
+          drop_columns:
+          - company
+          - assigned_room_type
+          - reservation_status
+          - reservation_status_date
+          adr_min: 0
+          adr_max: 1000
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 6d1cfa89136191fc6cb07ef072226e4b
+      size: 2041443
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 0f407f3371ec12aa72316c3a4be0ebd9
+      size: 8166829
+    - path: models/input_schema.json
+      hash: md5
+      md5: de0a574da9029f740f9ab949e4c548a6
+      size: 8627
+  feature_engineering:
+    cmd: python -m src.feature_engineering
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 0f407f3371ec12aa72316c3a4be0ebd9
+      size: 8166829
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: cb778dad89d429c6e725cde681b11694
+      size: 6122
+    outs:
+    - path: data/processed/feature_config.json
+      hash: md5
+      md5: fb421ba09e878bacd6a62c494b7f3596
+      size: 1022
+  model_building:
+    cmd: python -m src.model_building
+    deps:
+    - path: data/processed/feature_config.json
+      hash: md5
+      md5: fb421ba09e878bacd6a62c494b7f3596
+      size: 1022
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 0f407f3371ec12aa72316c3a4be0ebd9
+      size: 8166829
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: cb778dad89d429c6e725cde681b11694
+      size: 6122
+    - path: src/model_building.py
+      hash: md5
+      md5: 433ff059c138ae9e14e4cc0ae94cee5c
+      size: 9787
+    params:
+      params.yaml:
+        mlflow:
+          experiment_name: Hotel_Cancellation_Prediction
+          tracking_db: mlflow.db
+        model_building:
+          random_state: 42
+          cv_folds: 3
+          tune_sample_size: 25000
+          svm_sample_size: 15000
+          models:
+            Logistic_Regression:
+              n_trials: 15
+              cv_jobs: -1
+              dense: false
+              sample: tune
+            Decision_Tree:
+              n_trials: 20
+              cv_jobs: -1
+              dense: false
+              sample: tune
+            Random_Forest:
+              n_trials: 10
+              cv_jobs: 1
+              dense: false
+              sample: tune
+            SVM:
+              n_trials: 8
+              cv_jobs: -1
+              dense: false
+              sample: svm
+            Naive_Bayes:
+              n_trials: 15
+              cv_jobs: -1
+              dense: true
+              sample: tune
+    outs:
+    - path: models/Decision_Tree.pkl
+      hash: md5
+      md5: f258b3d6b889bdcb7b68f47c2654938d
+      size: 170722
+    - path: models/Logistic_Regression.pkl
+      hash: md5
+      md5: 72819239718dd7bc9bd88ce9da0c21a5
+      size: 46185
+    - path: models/Naive_Bayes.pkl
+      hash: md5
+      md5: 470fa72924f4edd9cad9e86dd036527e
+      size: 47973
+    - path: models/Random_Forest.pkl
+      hash: md5
+      md5: 047cc7b976e9d9a40ff7ce40ab13ef93
+      size: 63296908
+    - path: models/SVM.pkl
+      hash: md5
+      md5: df19c39b16955a101d10b643594c9461
+      size: 5756290
+    - path: reports/training_summary.json
+      hash: md5
+      md5: ba6c446a9b04c795ef80aec8e416a5aa
+      size: 2742
+  model_evaluation:
+    cmd: python -m src.model_evaluation
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 6d1cfa89136191fc6cb07ef072226e4b
+      size: 2041443
+    - path: models/Decision_Tree.pkl
+      hash: md5
+      md5: f258b3d6b889bdcb7b68f47c2654938d
+      size: 170722
+    - path: models/Logistic_Regression.pkl
+      hash: md5
+      md5: 72819239718dd7bc9bd88ce9da0c21a5
+      size: 46185
+    - path: models/Naive_Bayes.pkl
+      hash: md5
+      md5: 470fa72924f4edd9cad9e86dd036527e
+      size: 47973
+    - path: models/Random_Forest.pkl
+      hash: md5
+      md5: 047cc7b976e9d9a40ff7ce40ab13ef93
+      size: 63296908
+    - path: models/SVM.pkl
+      hash: md5
+      md5: df19c39b16955a101d10b643594c9461
+      size: 5756290
+    - path: models/input_schema.json
+      hash: md5
+      md5: de0a574da9029f740f9ab949e4c548a6
+      size: 8627
+    - path: reports/training_summary.json
+      hash: md5
+      md5: ba6c446a9b04c795ef80aec8e416a5aa
+      size: 2742
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: e2a812cd25c741d3acf86c692a1ab180
+      size: 5706
+    params:
+      params.yaml:
+        mlflow:
+          experiment_name: Hotel_Cancellation_Prediction
+          tracking_db: mlflow.db
+        model_evaluation:
+          final_model: Decision_Tree
+    outs:
+    - path: models/best_model.pkl
+      hash: md5
+      md5: 047cc7b976e9d9a40ff7ce40ab13ef93
+      size: 63296908
+    - path: models/final_model.pkl
+      hash: md5
+      md5: f258b3d6b889bdcb7b68f47c2654938d
+      size: 170722
+    - path: reports/metrics.json
+      hash: md5
+      md5: 142d338c540caced9962f11a9db9a044
+      size: 213
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: 7e3f3345e6494f45cc523b484eafa20b
+      size: 1478

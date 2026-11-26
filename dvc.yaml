@@ -1,0 +1,72 @@
+stages:
+  data_ingestion:
+    cmd: python -m src.data_ingestion
+    deps:
+      - src/data_ingestion.py
+      - data/raw/hotel_bookings.csv
+    params:
+      - data_ingestion
+    outs:
+      - data/ingested/hotel_bookings.csv
+
+  data_preprocessing:
+    cmd: python -m src.data_preprocessing
+    deps:
+      - src/data_preprocessing.py
+      - src/feature_engineering.py
+      - data/ingested/hotel_bookings.csv
+    params:
+      - data_preprocessing
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - models/input_schema.json
+
+  feature_engineering:
+    cmd: python -m src.feature_engineering
+    deps:
+      - src/feature_engineering.py
+      - data/processed/train.csv
+    outs:
+      - data/processed/feature_config.json
+
+  model_building:
+    cmd: python -m src.model_building
+    deps:
+      - src/model_building.py
+      - src/feature_engineering.py
+      - data/processed/train.csv
+      - data/processed/feature_config.json
+    params:
+      - model_building
+      - mlflow
+    outs:
+      - models/Logistic_Regression.pkl
+      - models/Decision_Tree.pkl
+      - models/Random_Forest.pkl
+      - models/SVM.pkl
+      - models/Naive_Bayes.pkl
+      - reports/training_summary.json
+
+  model_evaluation:
+    cmd: python -m src.model_evaluation
+    deps:
+      - src/model_evaluation.py
+      - data/processed/test.csv
+      - models/input_schema.json
+      - models/Logistic_Regression.pkl
+      - models/Decision_Tree.pkl
+      - models/Random_Forest.pkl
+      - models/SVM.pkl
+      - models/Naive_Bayes.pkl
+      - reports/training_summary.json
+    params:
+      - model_evaluation
+      - mlflow
+    outs:
+      - models/best_model.pkl
+      - models/final_model.pkl
+      - reports/model_comparison.csv
+    metrics:
+      - reports/metrics.json:
+          cache: false

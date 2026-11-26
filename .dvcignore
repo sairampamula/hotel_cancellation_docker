@@ -1,0 +1,8 @@
+# Add patterns of files DVC should ignore, which could improve
+# the performance. Learn more at
+# https://dvc.org/doc/user-guide/dvcignore
+__pycache__/
+*.pyc
+myenv/
+venv/
+.venv/

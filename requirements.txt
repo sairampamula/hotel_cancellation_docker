@@ -1,0 +1,12 @@
+# Full project: pipeline (DVC + MLflow + Optuna) and the Streamlit app
+# Install with: pip install -r requirements.txt
+streamlit
+numpy
+pandas
+scikit-learn==1.9.1
+cloudpickle
+category-encoders
+optuna
+mlflow
+dvc
+pyyaml

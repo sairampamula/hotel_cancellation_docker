@@ -1,0 +1,37 @@
+# All tunable settings live here. DVC watches these values, so changing one
+# re-runs only the stages that depend on it.
+
+data_ingestion:
+  raw_data_path: data/raw/hotel_bookings.csv
+  ingested_path: data/ingested/hotel_bookings.csv
+
+data_preprocessing:
+  # leakage / unusable columns (outcome-revealing, only known at check-in, ~94% missing)
+  drop_columns: [company, assigned_room_type, reservation_status, reservation_status_date]
+  adr_min: 0
+  adr_max: 1000
+  test_size: 0.2
+  random_state: 42
+
+model_building:
+  random_state: 42
+  cv_folds: 3                  # folds used inside every Optuna trial
+  tune_sample_size: 25000      # rows used to tune (keeps tuning fast)
+  svm_sample_size: 15000       # SVM is slow, so it tunes AND trains on this many rows
+  # dense = Naive Bayes needs dense data; cv_jobs = parallel jobs for cross-validation
+  models:
+    Logistic_Regression: {n_trials: 15, cv_jobs: -1, dense: false, sample: tune}
+    Decision_Tree:       {n_trials: 20, cv_jobs: -1, dense: false, sample: tune}
+    Random_Forest:       {n_trials: 10, cv_jobs: 1,  dense: false, sample: tune}
+    SVM:                 {n_trials: 8,  cv_jobs: -1, dense: false, sample: svm}
+    Naive_Bayes:         {n_trials: 15, cv_jobs: -1, dense: true,  sample: tune}
+
+mlflow:
+  experiment_name: Hotel_Cancellation_Prediction
+  tracking_db: mlflow.db       # SQLite file in the project root; open it with: mlflow ui --backend-store-uri sqlite:///mlflow.db
+
+model_evaluation:
+  # which trained model the Streamlit app / Docker image should use:
+  #   "best"  -> highest test F1 (Random Forest is usually best but its file is ~90 MB)
+  #   or a model name: Logistic_Regression | Decision_Tree | Random_Forest | SVM | Naive_Bayes
+  final_model: Decision_Tree

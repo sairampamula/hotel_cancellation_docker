@@ -1,0 +1,8 @@
+# Runtime-only dependencies for the Docker image (keeps the image small).
+# scikit-learn must match the version the model was trained with.
+streamlit
+numpy==2.4.6
+pandas==3.1.1
+scikit-learn==1.9.1
+cloudpickle==3.1.3
+category-encoders==2.11.2
