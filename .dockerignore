@@ -16,8 +16,15 @@ data/
 mlruns/
 mlartifacts/
 mlflow.db
-reports/
-src/
+reports/*
+!reports/metrics.json
+!reports/model_comparison.csv
+!reports/model_selection.json
+!reports/training_summary.json
+src/*
+!src/__init__.py
+!src/monitor_drift.py
+tests/
 dvc.yaml
 dvc.lock
 params.yaml

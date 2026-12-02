@@ -1,7 +1,9 @@
 {
   "best_model_by_test_f1": "Random_Forest",
-  "final_model": "Decision_Tree",
-  "final_test_f1": 0.676239547259059,
-  "final_test_accuracy": 0.7775133503598792,
-  "final_test_roc_auc": 0.8791558706737449
+  "champion_model": "Random_Forest",
+  "final_model": "Random_Forest",
+  "final_test_f1": 0.7062818336162988,
+  "final_test_accuracy": 0.8192477362433248,
+  "final_test_roc_auc": 0.8978851248283833,
+  "final_model_size_mb": 60.365
 }

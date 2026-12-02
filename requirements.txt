@@ -10,3 +10,6 @@ optuna
 mlflow
 dvc
 pyyaml
+scipy
+matplotlib
+pytest

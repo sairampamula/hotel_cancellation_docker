@@ -1,0 +1,99 @@
+[
+  {
+    "model": "Logistic_Regression",
+    "model_id": 0,
+    "run_id": "0101df2a2e81490a80bac785adf2a675",
+    "best_params": {
+      "C": 72.19780078181718,
+      "class_weight": "balanced"
+    },
+    "n_trials": 15,
+    "tuning_rows": 25000,
+    "fit_rows": 68908,
+    "cv_f1": 0.6268976855819873,
+    "train_accuracy": 0.7460527079584374,
+    "train_f1": 0.6274192518151043,
+    "tuning_time": 31.856066465377808,
+    "train_time": 4.119901180267334,
+    "model_size_bytes": 46185
+  },
+  {
+    "model": "Decision_Tree",
+    "model_id": 1,
+    "run_id": "9350462c97514e8ca18d12ba916db989",
+    "best_params": {
+      "criterion": "entropy",
+      "max_depth": 15,
+      "min_samples_split": 17,
+      "min_samples_leaf": 29,
+      "class_weight": "balanced"
+    },
+    "n_trials": 20,
+    "tuning_rows": 25000,
+    "fit_rows": 68908,
+    "cv_f1": 0.6571914338918786,
+    "train_accuracy": 0.7993121263133454,
+    "train_f1": 0.7067206752486587,
+    "tuning_time": 29.05255651473999,
+    "train_time": 2.879685401916504,
+    "model_size_bytes": 170722
+  },
+  {
+    "model": "Random_Forest",
+    "model_id": 2,
+    "run_id": "2153c2ac12964ec8b8b3e8ca1b4a24df",
+    "best_params": {
+      "n_estimators": 150,
+      "max_depth": 29,
+      "min_samples_split": 15,
+      "min_samples_leaf": 6,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample"
+    },
+    "n_trials": 10,
+    "tuning_rows": 25000,
+    "fit_rows": 68908,
+    "cv_f1": 0.696998734315179,
+    "train_accuracy": 0.8810733151448308,
+    "train_f1": 0.8085056665498306,
+    "tuning_time": 44.95899820327759,
+    "train_time": 5.2047717571258545,
+    "model_size_bytes": 63296908
+  },
+  {
+    "model": "SVM",
+    "model_id": 3,
+    "run_id": "75dd66416e0041dd98c2d17b286e2dda",
+    "best_params": {
+      "C": 2.416482602989751,
+      "gamma": 0.02607024758370768,
+      "class_weight": "balanced"
+    },
+    "n_trials": 8,
+    "tuning_rows": 15000,
+    "fit_rows": 15000,
+    "cv_f1": 0.6374596922947333,
+    "train_accuracy": 0.8083333333333333,
+    "train_f1": 0.7080329034223621,
+    "tuning_time": 578.217246055603,
+    "train_time": 13.969524621963501,
+    "model_size_bytes": 5756290
+  },
+  {
+    "model": "Naive_Bayes",
+    "model_id": 4,
+    "run_id": "db59072711c343f2970ae43371ae55e7",
+    "best_params": {
+      "var_smoothing": 0.005529441515570775
+    },
+    "n_trials": 15,
+    "tuning_rows": 25000,
+    "fit_rows": 68908,
+    "cv_f1": 0.5336856379390985,
+    "train_accuracy": 0.5877982237185813,
+    "train_f1": 0.5329979283811779,
+    "tuning_time": 17.012293577194214,
+    "train_time": 1.069188117980957,
+    "model_size_bytes": 47973
+  }
+]

@@ -1,16 +1,39 @@
+# Virtual environments
+myenv/
+venv/
+.venv/
+
+# Python cache
 __pycache__/
 *.pyc
-.venv/
-venv/
-myenv/
-.ipynb_checkpoints/
-.env
+.pytest_cache/
+
+# MLflow
 mlruns/
 mlartifacts/
 mlflow.db
-.DS_Store
-.vscode/
-.idea/
+
+# DVC cache & intermediate data
+.dvc/cache/
 /data/ingested/
 /data/processed/
-/models/
+/data/monitoring/
+
+# Models (Option A: keep only champion serving model + schema for Streamlit Cloud)
+/models/*
+!/models/final_model.pkl
+!/models/input_schema.json
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Jupyter & Editor
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# Temporary files & archives
+*.log
+*.zip

@@ -1,2 +1,3 @@
-/training_summary.json
-/model_comparison.csv
+/drift_alert.md
+/drift_report.html
+/drift_report.json

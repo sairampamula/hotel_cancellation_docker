@@ -1,0 +1,19 @@
+{
+  "champion": {
+    "model_name": "Random_Forest",
+    "display_name": "Random Forest",
+    "rank": 1,
+    "multi_criteria_score": 1.0,
+    "criteria": {
+      "cv_f1": 0.697,
+      "test_f1": 0.7063,
+      "test_accuracy": 0.8192,
+      "test_roc_auc": 0.8979,
+      "overfit_gap": 0.1022,
+      "model_size_mb": 60.365,
+      "prediction_time_ms": 888.33
+    },
+    "explanation": "Random Forest selected as production Champion (score 1.000) with the highest benchmark table performance: Test F1 (0.7063), CV F1 (0.6970), Accuracy (0.8192), Precision (0.6393), and ROC-AUC (0.8979), with model size 60.36 MB."
+  },
+  "best_by_test_f1": "Random_Forest"
+}

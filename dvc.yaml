@@ -70,3 +70,5 @@ stages:
     metrics:
       - reports/metrics.json:
           cache: false
+      - reports/model_selection.json:
+          cache: false

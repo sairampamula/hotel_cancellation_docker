@@ -13,7 +13,9 @@ RUN pip install --upgrade pip && pip install -r requirements-docker.txt
 
 # Only what the app needs (see .dockerignore)
 COPY app.py .
+COPY src/__init__.py src/monitor_drift.py ./src/
 COPY models/ ./models/
+COPY reports/ ./reports/
 
 EXPOSE 8501
 
