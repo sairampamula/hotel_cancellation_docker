@@ -59,16 +59,17 @@ def evaluate(pipe, X_te, y_te) -> dict:
 
 
 def score_and_select_champion(summary: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
-    """Rank models by benchmark table performance scores and build model_selection.json."""
+    """Rank models by benchmark scores including model size and build model_selection.json."""
     df = summary.copy()
     df["overfit_gap"] = (df["train_f1"] - df["test_f1"]).astype(float)
     df["model_size_mb"] = (df["model_size_bytes"] / (1024 * 1024)).astype(float)
 
     df["multi_criteria_score"] = (
-        0.40 * _minmax_norm(df["test_f1"], higher_is_better=True)
-        + 0.25 * _minmax_norm(df["cv_f1"], higher_is_better=True)
-        + 0.20 * _minmax_norm(df["test_roc_auc"], higher_is_better=True)
-        + 0.15 * _minmax_norm(df["test_accuracy"], higher_is_better=True)
+        0.35 * _minmax_norm(df["test_f1"], higher_is_better=True)
+        + 0.20 * _minmax_norm(df["cv_f1"], higher_is_better=True)
+        + 0.15 * _minmax_norm(df["test_roc_auc"], higher_is_better=True)
+        + 0.10 * _minmax_norm(df["test_accuracy"], higher_is_better=True)
+        + 0.20 * _minmax_norm(df["model_size_mb"], higher_is_better=False)
     )
 
     df = df.sort_values(["multi_criteria_score", "test_f1"], ascending=False).reset_index(drop=True)
@@ -79,11 +80,15 @@ def score_and_select_champion(summary: pd.DataFrame) -> tuple[pd.DataFrame, dict
 
     explanation = (
         f"{champ['model'].replace('_', ' ')} selected as production Champion "
-        f"(score {champ['multi_criteria_score']:.3f}) with the highest benchmark table performance: "
-        f"Test F1 ({champ['test_f1']:.4f}), CV F1 ({champ['cv_f1']:.4f}), "
-        f"Accuracy ({champ['test_accuracy']:.4f}), Precision ({champ['test_precision']:.4f}), "
-        f"and ROC-AUC ({champ['test_roc_auc']:.4f}), with model size {champ['model_size_mb']:.2f} MB."
+        f"(score {champ['multi_criteria_score']:.3f}) balancing Test F1 ({champ['test_f1']:.4f}), "
+        f"CV F1 ({champ['cv_f1']:.4f}), ROC-AUC ({champ['test_roc_auc']:.4f}), "
+        f"Accuracy ({champ['test_accuracy']:.4f}), and compact model size ({champ['model_size_mb']:.3f} MB)."
     )
+    if best_f1_row["model"] != champ["model"]:
+        explanation += (
+            f" Highest raw F1 candidate is {best_f1_row['model'].replace('_', ' ')} "
+            f"({best_f1_row['test_f1']:.4f} F1, {best_f1_row['model_size_mb']:.2f} MB)."
+        )
 
     selection = {
         "champion": {

@@ -1,19 +1,19 @@
 {
   "champion": {
-    "model_name": "Random_Forest",
-    "display_name": "Random Forest",
+    "model_name": "Decision_Tree",
+    "display_name": "Decision Tree",
     "rank": 1,
-    "multi_criteria_score": 1.0,
+    "multi_criteria_score": 0.8537,
     "criteria": {
-      "cv_f1": 0.697,
-      "test_f1": 0.7063,
-      "test_accuracy": 0.8192,
-      "test_roc_auc": 0.8979,
-      "overfit_gap": 0.1022,
-      "model_size_mb": 60.365,
-      "prediction_time_ms": 888.33
+      "cv_f1": 0.6572,
+      "test_f1": 0.6762,
+      "test_accuracy": 0.7775,
+      "test_roc_auc": 0.8792,
+      "overfit_gap": 0.0305,
+      "model_size_mb": 0.163,
+      "prediction_time_ms": 756.23
     },
-    "explanation": "Random Forest selected as production Champion (score 1.000) with the highest benchmark table performance: Test F1 (0.7063), CV F1 (0.6970), Accuracy (0.8192), Precision (0.6393), and ROC-AUC (0.8979), with model size 60.36 MB."
+    "explanation": "Decision Tree selected as production Champion (score 0.854) balancing Test F1 (0.6762), CV F1 (0.6572), ROC-AUC (0.8792), Accuracy (0.7775), and compact model size (0.163 MB). Highest raw F1 candidate is Random Forest (0.7063 F1, 60.36 MB)."
   },
   "best_by_test_f1": "Random_Forest"
 }

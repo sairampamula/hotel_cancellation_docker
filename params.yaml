@@ -32,7 +32,7 @@ mlflow:
 
 model_evaluation:
   # which trained model the Streamlit app / Docker image should use:
-  #   "champion" -> best model from benchmark table scores (Test F1, CV F1, ROC-AUC, Accuracy)
+  #   "champion" -> best model balancing table metrics (Test F1, CV F1, ROC-AUC, Accuracy) & Model Size
   #   "best"     -> highest test F1
   #   or a model name: Logistic_Regression | Decision_Tree | Random_Forest | SVM | Naive_Bayes
   final_model: champion

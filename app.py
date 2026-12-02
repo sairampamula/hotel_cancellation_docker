@@ -81,10 +81,10 @@ def load_champion_model():
         # Cloud deployment fallback: auto-train champion if data/raw/hotel_bookings.csv exists
         raw_path = BASE_DIR / "data" / "raw" / "hotel_bookings.csv"
         if raw_path.exists():
-            from sklearn.ensemble import RandomForestClassifier
             from sklearn.model_selection import train_test_split
             from sklearn.pipeline import Pipeline
             from sklearn.preprocessing import FunctionTransformer
+            from sklearn.tree import DecisionTreeClassifier
 
             from src.data_preprocessing import build_input_schema
             from src.feature_engineering import add_features, make_preprocessor
@@ -107,14 +107,12 @@ def load_champion_model():
             fallback_pipeline = Pipeline([
                 ("features", FunctionTransformer(add_features, validate=False)),
                 ("preprocessor", make_preprocessor(dense=False)),
-                ("classifier", RandomForestClassifier(
-                    n_estimators=150,
-                    max_depth=29,
-                    min_samples_split=15,
-                    min_samples_leaf=6,
-                    max_features="sqrt",
-                    class_weight="balanced_subsample",
-                    n_jobs=-1,
+                ("classifier", DecisionTreeClassifier(
+                    criterion="entropy",
+                    max_depth=15,
+                    min_samples_split=17,
+                    min_samples_leaf=29,
+                    class_weight="balanced",
                     random_state=42,
                 )),
             ])
@@ -506,8 +504,8 @@ with tab_metrics:
         sort_col = "multi_criteria_score" if "multi_criteria_score" in comp_df.columns else "cv_f1"
         st.write(
             f"All {n_models} candidate classification models were evaluated with 3-fold Stratified CV, "
-            "evaluated on the held-out test set, and ranked by benchmark table performance "
-            "(Test F1, CV F1, ROC-AUC, and Accuracy):"
+            "evaluated on the held-out test set, and ranked by benchmark table scores "
+            "(Test F1, CV F1, ROC-AUC, Accuracy, and Model Size):"
         )
 
         ranked = comp_df.sort_values(sort_col, ascending=False).reset_index(drop=True)
