@@ -17,7 +17,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Syntax check
         run: python -m compileall -q src app.py tests
-      - name: Run drift unit tests
-        run: pytest tests/test_drift.py -v
+      - name: Run unit and model tests
+        run: python -m pytest tests/test_drift.py tests/test_model.py -v
       # To also build the image in CI, the model must be available there:
       # configure a DVC remote, run `dvc pull`, then `docker build -t hotel-cancellation .`
